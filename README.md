@@ -113,3 +113,9 @@ For more information about individual contributions, see [CONTRIBUTORS.md](CONTR
 ## 10. Project Status
 
 CommunityHub is an ongoing team development project. The current version includes the shared application layout and basic post creation and display functionality.
+
+## SQL vs NoSQL
+
+I would choose SQL when working with structured data that requires relationships,
+constraints and JOIN operations. This exercise demonstrates how SQL uses NOT NULL
+and DEFAULT constraints to maintain data integrity and JOIN to retrieve related data.
