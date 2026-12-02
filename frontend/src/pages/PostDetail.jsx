@@ -1,15 +1,29 @@
-
-import { useParams, Link } from "react-router-dom";
-import Header from "../components/Header.jsx";
-import Footer from "../components/Footer.jsx";
-import useFetch from "../hooks/useFetch.js";
+import { useParams, Link } from 'react-router-dom';
+import Header from '../components/Header.jsx';
+import Footer from '../components/Footer.jsx';
+import useFetch from '../hooks/useFetch.js';
+import useLocalStorage from '../hooks/useLocalStorage.jsx';
 
 function PostDetail() {
   const { id } = useParams();
 
-  const { data: post, loading, error } = useFetch(
-    `https://jsonplaceholder.typicode.com/posts/${id}`
+  const [localPosts] = useLocalStorage('community-posts', []);
+
+  const localPost = localPosts.find(
+    (post) => String(post.id) === String(id)
   );
+
+  const {
+    data: onlinePost,
+    loading,
+    error,
+  } = useFetch(
+    localPost
+      ? null
+      : `https://jsonplaceholder.typicode.com/posts/${id}`
+  );
+
+  const post = localPost || onlinePost;
 
   return (
     <>
@@ -20,20 +34,32 @@ function PostDetail() {
 
         <h1>Post Details</h1>
 
-        {loading && <p>Loading post...</p>}
+        {!localPost && loading && <p>Loading post...</p>}
 
-        {error && <p role="alert">Error: {error}</p>}
+        {!localPost && error && (
+          <p role="alert">Error: {error}</p>
+        )}
 
-        {!loading && !error && post && post.id && (
+        {post && (
           <article className="post-card">
             <h2>{post.title}</h2>
-            <p>{post.body}</p>
-            <p>Post ID: {post.id}</p>
-            <p>Author ID: {post.userId}</p>
+            <p>{post.content || post.body}</p>
+
+            {localPost ? (
+              <>
+                <p>Author: {post.author}</p>
+                <p>Date: {post.date}</p>
+              </>
+            ) : (
+              <>
+                <p>Post ID: {post.id}</p>
+                <p>Author ID: {post.userId}</p>
+              </>
+            )}
           </article>
         )}
 
-        {!loading && !error && !post?.id && (
+        {!loading && !error && !post && (
           <p>Post not found.</p>
         )}
       </main>

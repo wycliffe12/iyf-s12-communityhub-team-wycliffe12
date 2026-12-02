@@ -1,11 +1,9 @@
-
-import { Routes, Route, Navigate } from "react-router-dom";
-import Home from "./pages/Home.jsx";
-import Posts from "./pages/Posts.jsx";
-import PostDetail from "./pages/PostDetail.jsx";
-import CreatePost from "./pages/CreatePost.jsx";
-import About from "./pages/About.jsx";
-import "./App.css";
+import { Routes, Route, Navigate } from 'react-router-dom';
+import Home from './pages/Home.jsx';
+import Posts from './pages/posts.jsx';
+import PostDetail from './pages/PostDetail.jsx';
+import About from './pages/About.jsx';
+import './App.css';
 
 function App() {
   return (
@@ -14,7 +12,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/posts" element={<Posts />} />
         <Route path="/posts/:id" element={<PostDetail />} />
-        <Route path="/create-post" element={<CreatePost />} />
+        <Route path="/create-post" element={<Posts />} />
         <Route path="/about" element={<About />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
