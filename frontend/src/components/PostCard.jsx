@@ -1,7 +1,11 @@
-function PostCard({ title, content, author, date }) {
+import { Link } from 'react-router-dom';
+
+function PostCard({ id, title, content, author, date }) {
   return (
     <article className="post-card">
-      <h3>{title}</h3>
+      <h3>
+        <Link to={`/posts/${id}`}>{title}</Link>
+      </h3>
       <p>{content}</p>
 
       <div className="post-meta">

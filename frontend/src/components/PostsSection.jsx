@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import PostList from './PostList';
+import PostList from './postList';
 import CreatePost from './CreatePost';
 
 function PostsSection() {

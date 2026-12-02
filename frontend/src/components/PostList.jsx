@@ -1,5 +1,5 @@
-import './Posts.css';
-import PostCard from './PostCard';
+import './posts.css';
+import PostCard from './postCard';
 
 function PostList({ posts }) {
   return (
@@ -9,6 +9,7 @@ function PostList({ posts }) {
       {posts.map((post) => (
         <PostCard
           key={post.id}
+          id={post.id}
           title={post.title}
           content={post.content}
           author={post.author}
