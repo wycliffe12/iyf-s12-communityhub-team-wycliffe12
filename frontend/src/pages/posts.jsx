@@ -1,56 +1,58 @@
-import { useState } from 'react';
-import useLocalStorage from '../hooks/useLocalStorage';
-import useFetch from '../hooks/useFetch';
-import CreatePost from '../components/createPost';
-import PostList from '../components/postList';
-import styles from './posts.module.css';
+
+import { Link } from "react-router-dom";
+import Header from "../components/Header.jsx";
+import Footer from "../components/Footer.jsx";
+import useFetch from "../hooks/useFetch.js";
+import useLocalStorage from "../hooks/useLocalStorage.js";
 
 function Posts() {
-  const [posts, setPosts] = useLocalStorage('community-posts', []);
-  const [searchTerm, setSearchTerm] = useState('');
-
-  const {
-    data: onlinePosts,
-    loading,
-    error,
-  } = useFetch('https://jsonplaceholder.typicode.com/posts');
-
-  const handleAddPost = (newPost) => {
-    setPosts((previousPosts) => [newPost, ...previousPosts]);
-  };
-
-  const allPosts = [
-    ...posts,
-    ...(onlinePosts || []).map((post) => ({
-      ...post,
-      content: post.body,
-      author: `User ${post.userId}`,
-      date: 'Online post',
-    })),
-  ];
-
-  const filteredPosts = allPosts.filter((post) =>
-    post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    post.content.toLowerCase().includes(searchTerm.toLowerCase())
+  const { data: apiPosts, loading, error } = useFetch(
+    "https://jsonplaceholder.typicode.com/posts"
   );
 
+  const [localPosts] = useLocalStorage("communityPosts", []);
+
+  const allPosts = [...localPosts, ...apiPosts];
+
   return (
-    <main className={styles.container}>
-      <CreatePost onAddPost={handleAddPost} />
+    <>
+      <Header />
 
-      <input
-        className={styles.searchInput}
-        type="text"
-        placeholder="Search posts..."
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-      />
+      <main className="main-content">
+        <h1>Community Posts</h1>
 
-      {loading && <p>Loading posts...</p>}
-      {error && <p role="alert">Could not load online posts: {error}</p>}
+        <Link to="/create-post">+ Create New Post</Link>
 
-      <PostList posts={filteredPosts} />
-    </main>
+        {loading && <p>Loading posts...</p>}
+
+        {error && (
+          <p role="alert">Unable to load online posts: {error}</p>
+        )}
+
+        {!loading && !error && allPosts.length === 0 && (
+          <p>No posts available yet.</p>
+        )}
+
+        <section className="posts-grid">
+          {allPosts.map((post) => (
+            <article className="post-card" key={post.id}>
+              <h2>{post.title}</h2>
+              <p>{post.body}</p>
+
+              {localPosts.some((item) => item.id === post.id) && (
+                <small>Your post</small>
+              )}
+
+              <p>
+                <Link to={`/posts/${post.id}`}>Read More</Link>
+              </p>
+            </article>
+          ))}
+        </section>
+      </main>
+
+      <Footer />
+    </>
   );
 }
 

@@ -16,7 +16,7 @@ function PostDetail() {
   const {
     data: onlinePost,
     loading,
-    error
+    error,
   } = useFetch(
     localPost
       ? null
@@ -44,6 +44,7 @@ function PostDetail() {
           <article className="post-card">
             <h2>{post.title}</h2>
             <p>{post.content || post.body}</p>
+
             {localPost ? (
               <>
                 <p>Author: {post.author}</p>
