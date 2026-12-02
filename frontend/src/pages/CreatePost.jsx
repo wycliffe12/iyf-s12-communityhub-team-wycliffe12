@@ -6,7 +6,7 @@ import Footer from "../components/Footer.jsx";
 import useLocalStorage from "../hooks/useLocalStorage.js";
 
 function CreatePost() {
-  const [posts, setPosts] = useLocalStorage("communityPosts", []);
+  const [, setPosts] = useLocalStorage("communityPosts", []);
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const navigate = useNavigate();
