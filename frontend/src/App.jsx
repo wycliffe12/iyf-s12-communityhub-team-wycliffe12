@@ -1,6 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Home from './pages/Home.jsx';
-import Posts from './pages/posts.jsx';
+import Posts from './pages/Posts.jsx';
 import PostDetail from './pages/PostDetail.jsx';
 import About from './pages/About.jsx';
 import './App.css';
